@@ -1,0 +1,192 @@
+--------------------------------------------
+   Hyprland Crash Report
+--------------------------------------------
+*thud*
+
+Hyprland received signal 6(ABRT)
+Version: ab1d80f3d6aebd57a0971b53a1993b1c1dfe0b09
+Tag: v0.53.1
+Date: Fri Jan 2 21:20:57 2026
+Flags:
+
+System info:
+	System name: Linux
+	Node name: wkst
+	Release: 6.18.5-arch1-1
+	Version: #1 SMP PREEMPT_DYNAMIC Sun, 11 Jan 2026 17:10:53 +0000
+
+GPU:
+	01:00.0 VGA compatible controller [0300]: NVIDIA Corporation GP106 [GeForce GTX 1060 6GB] [10de:1c03] (rev a1) (prog-if 00 [VGA controller])
+	Subsystem: EVGA Corporation Device [3842:6264]
+	Subsystem: EVGA Corporation Device [3842:6264]
+77:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Raphael [1002:164e] (rev c1) (prog-if 00 [VGA controller])
+
+
+os-release:
+	NAME="EndeavourOS"
+	PRETTY_NAME="EndeavourOS"
+	ID="endeavouros"
+	ID_LIKE="arch"
+	BUILD_ID="2025.02.08"
+	ANSI_COLOR="38;2;23;147;209"
+	HOME_URL="https://endeavouros.com"
+	DOCUMENTATION_URL="https://discovery.endeavouros.com"
+	SUPPORT_URL="https://forum.endeavouros.com"
+	BUG_REPORT_URL="https://forum.endeavouros.com/c/general-system/endeavouros-installation"
+	PRIVACY_POLICY_URL="https://endeavouros.com/privacy-policy-2"
+	LOGO="endeavouros"
+
+Libraries:
+Hyprgraphics: built against 0.5.0, system has 0.5.0
+Hyprutils: built against 0.11.0, system has 0.11.0
+Hyprcursor: built against 0.1.13, system has 0.1.13
+Hyprlang: built against 0.6.7, system has 0.6.8
+Aquamarine: built against 0.10.0, system has 0.10.0
+
+Backtrace:
+	# | Hyprland(_Z12getBacktracev+0x61) [0x55af45d88721]
+		getBacktrace()
+		??:?
+	#1 | Hyprland(_ZN13CrashReporter18createAndSaveCrashEi+0xcd6) [0x55af45cf01a6]
+		CrashReporter::createAndSaveCrash(int)
+		??:?
+	#2 | Hyprland(+0x2592c2) [0x55af45c3f2c2]
+		std::__format::_Formatting_scanner<std::__format::_Sink_iter<char>, char>::_M_format_arg(unsigned long)
+		??:?
+	#3 | /usr/lib/libc.so.6(+0x3e4d0) [0x7fafae03e4d0]
+		??
+		??:0
+	#4 | /usr/lib/libc.so.6(+0x9890c) [0x7fafae09890c]
+		??
+		??:0
+	#5 | /usr/lib/libc.so.6(gsignal+0x20) [0x7fafae03e3a0]
+		??
+		??:0
+	#6 | Hyprland(_ZN7Desktop13CReservedAreaC1ERKN9Hyprutils4Math4CBoxES5_+0x4ad) [0x55af45d0442d]
+		Desktop::CReservedArea::CReservedArea(Hyprutils::Math::CBox const&, Hyprutils::Math::CBox const&)
+		??:?
+	#7 | Hyprland(_ZN7Desktop4View7CWindow39getWindowIdealBoundingBoxIgnoreReservedEv+0x195) [0x55af45d56d05]
+		Desktop::View::CWindow::getWindowIdealBoundingBoxIgnoreReserved()
+		??:?
+	#8 | Hyprland(_ZN10CWorkspace16getTopLeftWindowEv+0x107) [0x55af45cf59a7]
+		CWorkspace::getTopLeftWindow()
+		??:?
+	#9 | Hyprland(_ZN8CMonitor15changeWorkspaceERKN9Hyprutils6Memory14CSharedPointerI10CWorkspaceEEbbb+0x1139) [0x55af45da9e09]
+		CMonitor::changeWorkspace(Hyprutils::Memory::CSharedPointer<CWorkspace> const&, bool, bool, bool)
+		??:?
+	#1 | Hyprland(_ZN15CKeybindManager15changeworkspaceENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE+0x869) [0x55af45e4fbb9]
+		CKeybindManager::changeworkspace(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+		??:?
+	#11 | Hyprland(_ZNSt17_Function_handlerIF15SDispatchResultNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS7_E9_M_invokeERKSt9_Any_dataOS6_+0x63) [0x55af45e690f3]
+		std::_Function_handler<SDispatchResult (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >), SDispatchResult (*)(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)>::_M_invoke(std::_Any_data const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&)
+		??:?
+	#12 | Hyprland(_ZN15CKeybindManager14handleKeybindsEjRK19SPressedKeyWithModsbN9Hyprutils6Memory14CSharedPointerI9IKeyboardEE+0x6bd) [0x55af45e6350d]
+		CKeybindManager::handleKeybinds(unsigned int, SPressedKeyWithMods const&, bool, Hyprutils::Memory::CSharedPointer<IKeyboard>)
+		??:?
+	#13 | Hyprland(_ZN15CKeybindManager10onKeyEventESt3anyN9Hyprutils6Memory14CSharedPointerI9IKeyboardEE+0xd5f) [0x55af45e657df]
+		CKeybindManager::onKeyEvent(std::any, Hyprutils::Memory::CSharedPointer<IKeyboard>)
+		??:?
+	#14 | Hyprland(_ZN13CInputManager13onKeyboardKeyERKN9IKeyboard9SKeyEventEN9Hyprutils6Memory14CSharedPointerIS0_EE+0x5f3) [0x55af45eda393]
+		CInputManager::onKeyboardKey(IKeyboard::SKeyEvent const&, Hyprutils::Memory::CSharedPointer<IKeyboard>)
+		??:?
+	#15 | Hyprland(+0x4f4e4f) [0x55af45edae4f]
+		CInputManager::onKeyboardKey(IKeyboard::SKeyEvent const&, Hyprutils::Memory::CSharedPointer<IKeyboard>)
+		??:?
+	#16 | /usr/lib/libhyprutils.so.10(_ZN9Hyprutils6Signal15CSignalListener12emitInternalEPv+0x2d) [0x7fafaee9244d]
+		??
+		??:0
+	#17 | /usr/lib/libhyprutils.so.10(_ZN9Hyprutils6Signal11CSignalBase12emitInternalEPv+0x20e) [0x7fafaee9271e]
+		??
+		??:0
+	#18 | Hyprland(+0x8209ee) [0x55af462069ee]
+		CKeyboard::aq()
+		??:?
+	#19 | /usr/lib/libhyprutils.so.10(_ZN9Hyprutils6Signal15CSignalListener12emitInternalEPv+0x2d) [0x7fafaee9244d]
+		??
+		??:0
+	#2 | /usr/lib/libhyprutils.so.10(_ZN9Hyprutils6Signal11CSignalBase12emitInternalEPv+0x1d3) [0x7fafaee926e3]
+		??
+		??:0
+	#21 | /usr/lib/libaquamarine.so.9(_ZN10Aquamarine8CSession19handleLibinputEventEP14libinput_event+0xccc) [0x7fafaef74f5c]
+		??
+		??:0
+	#22 | /usr/lib/libaquamarine.so.9(_ZN10Aquamarine8CSession22dispatchLibinputEventsEv+0x1cc) [0x7fafaef7655c]
+		??
+		??:0
+	#23 | Hyprland(+0x4e3bda) [0x55af45ec9bda]
+		Cursor::CShapeOverrideController::unsetOverride(Cursor::eCursorShapeOverrideGroup)
+		??:?
+	#24 | /usr/lib/libwayland-server.so.0(wl_event_loop_dispatch+0x1d2) [0x7fafaed59182]
+		??
+		??:0
+	#25 | /usr/lib/libwayland-server.so.0(wl_display_run+0x37) [0x7fafaed5b297]
+		??
+		??:0
+	#26 | Hyprland(_ZN17CEventLoopManager9enterLoopEv+0x2c1) [0x55af45ecc991]
+		CEventLoopManager::enterLoop()
+		??:?
+	#27 | Hyprland(main+0x146c) [0x55af45bc917c]
+		main
+		??:?
+	#28 | /usr/lib/libc.so.6(+0x27635) [0x7fafae027635]
+		??
+		??:0
+	#29 | /usr/lib/libc.so.6(__libc_start_main+0x89) [0x7fafae0276e9]
+		??
+		??:0
+	#3 | Hyprland(_start+0x25) [0x55af45c29ca5]
+		_start
+		??:?
+
+
+Log tail:
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_UP_WAITING → DEBOUNCE_EVENT_TIMEOUT → DEBOUNCE_STATE_IS_UP
+
+DEBUG from aquamarine ]: [libinput] Plugin:mouse-wheel     - wheel: WHEEL_STATE_NONE → WHEEL_EVENT_SCROLL → WHEEL_STATE_SCROLLING
+
+DEBUG from aquamarine ]: [libinput] Plugin:mouse-wheel     - wheel: WHEEL_STATE_SCROLLING → WHEEL_EVENT_SCROLL_TIMEOUT → WHEEL_STATE_NONE
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_UP → DEBOUNCE_EVENT_PRESS → DEBOUNCE_STATE_IS_DOWN_WAITING
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_DOWN_WAITING → DEBOUNCE_EVENT_TIMEOUT → DEBOUNCE_STATE_IS_DOWN
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_DOWN → DEBOUNCE_EVENT_RELEASE → DEBOUNCE_STATE_IS_UP_DETECTING_SPURIOUS
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_UP_DETECTING_SPURIOUS → DEBOUNCE_EVENT_TIMEOUT_SHORT → DEBOUNCE_STATE_IS_UP_WAITING
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_UP_WAITING → DEBOUNCE_EVENT_TIMEOUT → DEBOUNCE_STATE_IS_UP
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_UP → DEBOUNCE_EVENT_PRESS → DEBOUNCE_STATE_IS_DOWN_WAITING
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_DOWN_WAITING → DEBOUNCE_EVENT_TIMEOUT → DEBOUNCE_STATE_IS_DOWN
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_DOWN → DEBOUNCE_EVENT_RELEASE → DEBOUNCE_STATE_IS_UP_DETECTING_SPURIOUS
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_UP_DETECTING_SPURIOUS → DEBOUNCE_EVENT_TIMEOUT_SHORT → DEBOUNCE_STATE_IS_UP_WAITING
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_UP_WAITING → DEBOUNCE_EVENT_TIMEOUT → DEBOUNCE_STATE_IS_UP
+
+DEBUG from aquamarine ]: [libinput] Plugin:mouse-wheel     - wheel: WHEEL_STATE_NONE → WHEEL_EVENT_SCROLL → WHEEL_STATE_SCROLLING
+
+DEBUG from aquamarine ]: [libinput] Plugin:mouse-wheel     - wheel: WHEEL_STATE_SCROLLING → WHEEL_EVENT_SCROLL_TIMEOUT → WHEEL_STATE_NONE
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_UP → DEBOUNCE_EVENT_PRESS → DEBOUNCE_STATE_IS_DOWN_WAITING
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_DOWN_WAITING → DEBOUNCE_EVENT_TIMEOUT → DEBOUNCE_STATE_IS_DOWN
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_DOWN → DEBOUNCE_EVENT_RELEASE → DEBOUNCE_STATE_IS_UP_DETECTING_SPURIOUS
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_UP_DETECTING_SPURIOUS → DEBOUNCE_EVENT_TIMEOUT_SHORT → DEBOUNCE_STATE_IS_UP_WAITING
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_UP_WAITING → DEBOUNCE_EVENT_TIMEOUT → DEBOUNCE_STATE_IS_UP
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_UP → DEBOUNCE_EVENT_PRESS → DEBOUNCE_STATE_IS_DOWN_WAITING
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_DOWN_WAITING → DEBOUNCE_EVENT_TIMEOUT → DEBOUNCE_STATE_IS_DOWN
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_DOWN → DEBOUNCE_EVENT_RELEASE → DEBOUNCE_STATE_IS_UP_DETECTING_SPURIOUS
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_UP_DETECTING_SPURIOUS → DEBOUNCE_EVENT_TIMEOUT_SHORT → DEBOUNCE_STATE_IS_UP_WAITING
+
+DEBUG from aquamarine ]: [libinput] Plugin:button-debounce - debounce state: DEBOUNCE_STATE_IS_UP_WAITING → DEBOUNCE_EVENT_TIMEOUT → DEBOUNCE_STATE_IS_UP
